@@ -1,0 +1,9 @@
+services:
+  yazio-exporter:
+    build: .
+    environment:
+      YAZIO_EMAIL: ${YAZIO_EMAIL:-}
+      YAZIO_PASSWORD: ${YAZIO_PASSWORD:-}
+    volumes:
+      - ./export:/export
+    command: ["--out", "/export"]
